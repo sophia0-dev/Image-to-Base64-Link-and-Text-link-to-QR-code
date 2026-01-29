@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image & QR Tools</title>
+    <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+    <h1>Converter Tools</h1>
+
+    <div class="container">
+        <div class="card">
+            <h2>Image to Data Link</h2>
+            <p>Upload an image to convert it into a Base64 string (Data URI).</p>
+            
+            <input type="file" id="imageInput" accept="image/*">
+            <button onclick="convertImage()">Convert to Link</button>
+
+            <div id="imageResult" class="hidden">
+                <p><strong>Copy your Data Link:</strong></p>
+                <textarea id="base64Output" readonly></textarea>
+                <button onclick="copyToClipboard()" style="margin-top:10px; background:#10b981;">Copy Text</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Link to QR Code</h2>
+            <p>Paste a URL or text below to generate a QR Code.</p>
+            
+            <input type="text" id="qrInput" placeholder="https://example.com">
+            <button onclick="generateQR()">Generate QR</button>
+
+            <div class="result-area" id="qrResult">
+                <div id="qrcode"></div>
+            </div>
+        </div>
+    </div>
+
+ 
+</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="./script.js"></script>
+</html>
